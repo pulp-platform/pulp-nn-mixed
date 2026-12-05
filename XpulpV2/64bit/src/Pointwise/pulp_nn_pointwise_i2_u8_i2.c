@@ -141,25 +141,25 @@ void pulp_nn_pointwise_i2_u8_i2(
 
           pA = pulp_nn_i2_to_i8(pA,inA);
 
-          sum = SumDotp4(inB, inA[0], sum);
+          sum = SumDotps4(inB, inA[0], sum);
 
           inB = *((v4s*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[1], sum);
+          sum = SumDotps4(inB, inA[1], sum);
 
           inB = *((v4s*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[2], sum);
+          sum = SumDotps4(inB, inA[2], sum);
 
           inB = *((v4s*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[3], sum);
+          sum = SumDotps4(inB, inA[3], sum);
         }
         col_cnt_im2col = (ch_in * dim_kernel_y * dim_kernel_x) & 0xf;
         while (col_cnt_im2col)
