@@ -150,11 +150,11 @@ void pulp_nn_pointwise_i8_u2_i4(
 
           pA = pulp_nn_i4_to_i8(pA,inA);
 
-          sum = SumDotp4(inB, inA[0], sum);
+          sum = SumDotps4(inB, inA[0], sum);
 
           inB = *((v4s*) pB);
 
-          sum = SumDotp4(inB, inA[1], sum);
+          sum = SumDotps4(inB, inA[1], sum);
 
           pB+=4;
         }

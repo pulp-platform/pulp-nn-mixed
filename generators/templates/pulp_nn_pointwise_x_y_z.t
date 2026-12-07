@@ -209,25 +209,25 @@ void ${config.fn_name}(
 
           pA = ${config.unpack_fn}(pA,inA);
 
-          sum = SumDotp4(inB, inA[0], sum);
+          sum = ${sumdotp_fn}(inB, inA[0], sum);
 
           inB = *((${vt_in}*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[1], sum);
+          sum = ${sumdotp_fn}(inB, inA[1], sum);
 
           inB = *((${vt_in}*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[2], sum);
+          sum = ${sumdotp_fn}(inB, inA[2], sum);
 
           inB = *((${vt_in}*) pB);
 
           pB+=4;
 
-          sum = SumDotp4(inB, inA[3], sum);
+          sum = ${sumdotp_fn}(inB, inA[3], sum);
   %elif config.kernel.wt_data_t == 4:
           inB = *((${vt_in}*) pB);
 
@@ -235,18 +235,18 @@ void ${config.fn_name}(
 
           pA = ${config.unpack_fn}(pA,inA);
 
-          sum = SumDotp4(inB, inA[0], sum);
+          sum = ${sumdotp_fn}(inB, inA[0], sum);
 
           inB = *((${vt_in}*) pB);
 
-          sum = SumDotp4(inB, inA[1], sum);
+          sum = ${sumdotp_fn}(inB, inA[1], sum);
 
           pB+=4;
   %else:
           v4s inA = *((v4s*) pA);
           ${vt_in} inB = *((${vt_in}*) pB);
 
-          sum = SumDotp4(inB, inA, sum);
+          sum = ${sumdotp_fn}(inB, inA, sum);
           pA+=4;
           pB+=4;
   %endif
